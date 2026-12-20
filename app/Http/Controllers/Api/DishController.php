@@ -5,7 +5,6 @@ namespace App\Http\Controllers\Api;
 use App\Http\Controllers\Controller;
 use App\Models\Dish;
 use Illuminate\Http\Request;
-use Illuminate\Validation\ValidationException;
 
 class DishController extends Controller
 {
@@ -79,6 +78,13 @@ class DishController extends Controller
             'serves'
         )->orderBy('id')->get();
 
+        // ! Convert image paths into full URLs
+        $dishes->transform(function ($dish) {
+            $dish->image = asset($dish->image);
+
+            return $dish;
+        });
+
         return response()->json([
             'data' => $dishes
         ]);
@@ -88,6 +94,9 @@ class DishController extends Controller
     public function show($id)
     {
         $dish = Dish::findOrFail($id);
+
+        // ! Convert image path into full URL
+        $dish->image = asset($dish->image);
 
         return response()->json([
             'data' => $dish
