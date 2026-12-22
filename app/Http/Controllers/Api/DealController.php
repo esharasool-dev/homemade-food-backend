@@ -31,6 +31,15 @@ class DealController extends Controller
         ->orderBy('id')
         ->get();
 
+        // ! Convert nested dish image paths into absolute URLs
+        $deals->each(function ($deal) {
+            $deal->items->each(function ($item) {
+                if ($item->dish && $item->dish->image) {
+                    $item->dish->image = asset($item->dish->image);
+                }
+            });
+        });
+
         return response()->json([
             'data' => $deals
         ]);
@@ -79,6 +88,7 @@ class DealController extends Controller
             'message' => 'Promo code applied successfully',
             'data' => [
                 'promo_code' => $promo->promo_code,
+                'min_order_amount' => $promo->min_order_amount,
                 'discount_type' => $promo->discount_type,
                 'discount_value' => $promo->discount_value,
                 'discount_amount' => $discount,
