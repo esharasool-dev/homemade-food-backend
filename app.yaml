@@ -1,0 +1,9 @@
+
+kind: wasmer.io/App.v0
+name: homemade-food-backend
+owner: esharasool300
+package: .
+
+capabilities:
+  database:
+    engine: mysql
